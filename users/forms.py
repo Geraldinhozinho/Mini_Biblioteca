@@ -8,8 +8,8 @@ from django.contrib.auth.forms import UserCreationForm
 
 User = get_user_model()
 
-class CustomUserCreationForm(UserCreationForm):
-    email = forms.EmailField(label="E-mail")
+class CriacaoUserForm(UserCreationForm):
+    email = forms.EmailField(label="E-mail", unique=True, required=True)
 
     class Meta(UserCreationForm.Meta):
         model = User

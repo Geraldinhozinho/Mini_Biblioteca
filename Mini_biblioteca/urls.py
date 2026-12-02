@@ -23,7 +23,7 @@ from Mini_biblioteca import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include('biblioteca.urls')),
+    path('biblioteca/',include('biblioteca.urls')),
     path('users/', include('users.urls')),
 ]
 

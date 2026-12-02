@@ -1,5 +1,8 @@
 from django.urls import path
 from .views import delete_book, listar_livros, author_detail, create_author, create_book, sobre, update_book
+
+app_name = 'biblioteca'
+
 urlpatterns = [
     path('', listar_livros.as_view(), name="list_books"),
     path('detail/<int:pk>', author_detail.as_view(), name="detail_author"),

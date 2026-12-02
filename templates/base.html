@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINI BIBLIOTECA</title>
+</head>
+<body>
+    <header>
+        <h1>MINI BIBLIOTECA</h1>
+        <form method="post" action="{% url 'users:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Sair</button>
+        </form>
+    </header>
+
+        {% block content %}
+        
+        {% endblock %}
+
+    <footer>
+        <p>&copy; 2024 MINI BIBLIOTECA. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

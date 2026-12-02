@@ -1,15 +1,13 @@
 
 
-import email
-
 from django.contrib.auth import get_user_model
-from django.contrib.admin import forms
 from django.contrib.auth.forms import UserCreationForm
+from django import forms
 
 User = get_user_model()
 
 class CriacaoUserForm(UserCreationForm):
-    email = forms.EmailField(label="E-mail", unique=True, required=True)
+    email = forms.EmailField(label="E-mail", required=True)
 
     class Meta(UserCreationForm.Meta):
         model = User

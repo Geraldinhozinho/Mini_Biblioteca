@@ -140,3 +140,5 @@ LOGIN_URL = "users:login"
 LOGIN_REDIRECT_URL = "biblioteca:list_books" 
 
 LOGOUT_REDIRECT_URL = "users:login"
+
+AUTH_USER_MODEL = "users.User"

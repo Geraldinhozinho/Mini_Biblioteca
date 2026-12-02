@@ -1,8 +1,9 @@
 from django.shortcuts import render
-from django.contrib.auth.views import LoginView, CreateView
+from django.contrib.auth.views import LoginView
+from django.views.generic import CreateView
 from django.urls import reverse_lazy
 
-from Mini_Biblioteca.users.forms import CriacaoUserForm
+from .forms import CriacaoUserForm
 # Create your views here.
 
 

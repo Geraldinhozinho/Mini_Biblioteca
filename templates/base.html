@@ -7,7 +7,12 @@
 </head>
 <body>
     <header>
-        <h1>MINI BIBLIOTECA</h1>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>MINI BIBLIOTECA</h1>
+            <h1>{{request.user.username}}</h1>
+        </div>
+        
+
         <form method="post" action="{% url 'users:logout' %}">
             {% csrf_token %}
             <button type="submit">Sair</button>

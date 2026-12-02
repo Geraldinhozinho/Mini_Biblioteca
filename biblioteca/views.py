@@ -5,10 +5,10 @@ from .forms import Cadastrar_Autor_Form, Cadastrar_Book_Form
 from .models import Livro, Author
 
 from django.views.generic import ListView, DetailView, CreateView, DeleteView, TemplateView, UpdateView
-
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 # Create your views here.
 
-class listar_livros(ListView):
+class listar_livros(LoginRequiredMixin, ListView):
     model = Livro
     template_name = 'biblioteca/list_books.html'
     context_object_name = 'Livros'
@@ -21,8 +21,9 @@ class listar_livros(ListView):
             disponivel=True
         ).count()
         return context
-
-class author_detail(DetailView):
+    
+ 
+class author_detail(LoginRequiredMixin,DetailView):
     model = Author
     template_name = 'biblioteca/author_detail.html'
     context_object_name = 'Autor'
@@ -32,7 +33,7 @@ class author_detail(DetailView):
         context["Livros"] = Livro.objects.filter(mul_autor__id=self.object.id)
         return context
 
-class create_author(CreateView):
+class create_author(LoginRequiredMixin, CreateView):
     model = Author
     form_class = Cadastrar_Autor_Form
     template_name = "biblioteca/create_author.html"
@@ -40,7 +41,7 @@ class create_author(CreateView):
     def get_success_url(self):
         return reverse_lazy('detail_author', kwargs={'pk': self.object.pk})
     
-class create_book(CreateView):
+class create_book(LoginRequiredMixin, CreateView):
     model = Livro
     form_class = Cadastrar_Book_Form
     template_name = "biblioteca/create_books.html"
@@ -52,8 +53,12 @@ class create_book(CreateView):
         context['botao'] = 'Cadastrar Livro'
         context['author_id'] = None
         return context
+    
+    def form_valid(self, form):
+        form.instance.registered_by = self.request.user
+        return super().form_valid(form)
 
-class update_book(UpdateView):
+class update_book(UserPassesTestMixin, LoginRequiredMixin, UpdateView):
     model = Livro
     form_class = Cadastrar_Book_Form
     template_name = 'biblioteca/create_books.html'
@@ -70,8 +75,11 @@ class update_book(UpdateView):
         if author_id:
             return reverse_lazy('detail_author', kwargs={'pk': author_id})
         return reverse_lazy('list_books')
+    
+    def test_func(self):
+        return self.get_object().registered_by == self.request.user
      
-class delete_book(DeleteView):
+class delete_book(UserPassesTestMixin, LoginRequiredMixin, DeleteView):
     model = Livro
     template_name = 'biblioteca/livro_confirm_delete.html'
     success_url = reverse_lazy('list_books')

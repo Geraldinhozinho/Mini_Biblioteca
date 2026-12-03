@@ -8,8 +8,8 @@
 </head>
 <body>
     <header>
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h1>MINI BIBLIOTECA</h1>
+        <div class="header-content">
+            <h1 class="title" >MINI BIBLIOTECA</h1>
             {% if user.is_authenticated %}
                 <p>Bem-vindo, USER: {{request.user.username}}</p>
                 <form method="post" action="{% url 'users:logout' %}">
@@ -17,13 +17,15 @@
                     <button style="background-color: #f44336; color: white; border: none; padding: 10px 20px; cursor: pointer;" type="submit">Sair</button>
                 </form>
             {% else %}
-                <a href="{% url 'users:login' %}">Entrar</a>
-                <a class="btn btn-primary" href="{% url 'users:register' %}">Cadastre-se</a>
+            <div class="botoes">
+                {% if request.path == '/users/login/' %}
+                    <a href="{% url 'users:register' %}">Cadastre-se</a>
+                {% elif request.path == '/users/register/' %}
+                    <a href="{% url 'users:login' %}">Entrar</a>
+                {% endif %}
+            </div>
             {% endif %}
         </div>
-        
-
-        
     </header>
 
         {% block styles%}
@@ -35,7 +37,9 @@
         {% endblock %}
 
     <footer>
-        <p>&copy; 2026 MINI BIBLIOTECA. Todos os direitos reservados - ADS - IFRN - Geraldo.</p>
+        <div class="footer-content">
+            <p>&copy; 2026 MINI BIBLIOTECA. Todos os direitos reservados - ADS - IFRN - Geraldo.</p>
+        </div>
     </footer>
 </body>
 </html>

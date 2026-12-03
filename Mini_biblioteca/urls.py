@@ -20,8 +20,13 @@ from django.contrib import admin
 from django.urls import path, include
 
 from Mini_biblioteca import settings
+from biblioteca.views import Redirecionamento
 
 urlpatterns = [
+    path('', Redirecionamento.as_view(), name='redirecionamento'), 
+    #coloquei isso para fazer um redirecionamento para a página de livros quando o usuário acessar a raiz 
+    #do site, por que eu queria usar os préfixos nas urls raiz, biblioteca/ e users/.
+    
     path('admin/', admin.site.urls),
     path('biblioteca/',include('biblioteca.urls')),
     path('users/', include('users.urls')),

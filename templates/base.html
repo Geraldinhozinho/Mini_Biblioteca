@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,22 +10,32 @@
     <header>
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <h1>MINI BIBLIOTECA</h1>
-            <h1>{{request.user.username}}</h1>
+            {% if user.is_authenticated %}
+                <p>Bem-vindo, USER: {{request.user.username}}</p>
+                <form method="post" action="{% url 'users:logout' %}">
+                    {% csrf_token %}
+                    <button style="background-color: #f44336; color: white; border: none; padding: 10px 20px; cursor: pointer;" type="submit">Sair</button>
+                </form>
+            {% else %}
+                <a href="{% url 'users:login' %}">Entrar</a>
+                <a class="btn btn-primary" href="{% url 'users:register' %}">Cadastre-se</a>
+            {% endif %}
         </div>
         
 
-        <form method="post" action="{% url 'users:logout' %}">
-            {% csrf_token %}
-            <button type="submit">Sair</button>
-        </form>
+        
     </header>
 
-        {% block content %}
+        {% block styles%}
+            <link rel="stylesheet" href="{% static 'css/base.css' %}">
+        {% endblock %}
+
+        {% block main %}
         
         {% endblock %}
 
     <footer>
-        <p>&copy; 2024 MINI BIBLIOTECA. Todos os direitos reservados.</p>
+        <p>&copy; 2026 MINI BIBLIOTECA. Todos os direitos reservados - ADS - IFRN - Geraldo.</p>
     </footer>
 </body>
 </html>

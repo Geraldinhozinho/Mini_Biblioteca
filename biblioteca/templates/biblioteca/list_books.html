@@ -1,52 +1,47 @@
+
+
+
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista livros</title>
+{% block styles %}
     <link rel="stylesheet" href="{% static 'css/list_books.css' %}">
-</head>
+{% endblock %}
 
-<body>
+{% block main %}
+
     <h1>Listagem de Livros:</h1>
     <ul class="list-books">
         {% for livro in Livros %}
         <li class="list-books-item">
-
+            <p style="font-weight: bold; display: inline;"> REGISTRADO POR: {{livro.registered_by.username}} - </p>
             {% if livro.image %}
                 <img class="book-image" src="{{ livro.image.url }}"
                 alt="{{ livro.titulo }}" width="300">
             {% endif %}
 
             {% for autor in livro.mul_autor.all %}
-            <a href="{% url 'detail_author' autor.id %}">{{ autor.name }}</a>
+            <a href="{% url 'biblioteca:detail_author' autor.id %}">{{ autor.name }}</a>
                 {% if not forloop.last %}
                 ,
                 {% endif %}
             </a>
             {% endfor %}
             - {{ livro.titulo }}
-            <a class="bottons2" href="{% url 'edit_book' livro.id %}" >Editar livro</a>
-            <a class="bottons4" href="{% url 'delete_book' livro.id %}">Excluir</a>
+            <a class="bottons2" href="{% url 'biblioteca:edit_book' livro.id %}" >Editar livro</a>
+            <a class="bottons4" href="{% url 'biblioteca:delete_book' livro.id %}">Excluir</a>
         </li>
         {% endfor %}
     </ul>
 
     </ul>
     <div class="bottons-container">
-        <a class="bottons" href="{% url 'create_author' %}">Cadastrar novo Autor</a>
-        <a class="bottons3" href="{% url 'create_book' %}">Cadastrar novo Livro</a>
-        <a class="bottons5" href="{% url 'sobre' %}">Sobre</a>
+        <a class="bottons" href="{% url 'biblioteca:create_author' %}">Cadastrar novo Autor</a>
+        <a class="bottons3" href="{% url 'biblioteca:create_book' %}">Cadastrar novo Livro</a>
+        <a class="bottons5" href="{% url 'biblioteca:sobre' %}">Sobre</a>
     </div>
-
-
 
     <h1>Quantidde de livros: {{ total_livros }}</h1>
     <h1>Quantidade de livros disponíveis: {{ livros_disponiveis }}</h1>
 
-</body>
-
-</html>
+{% endblock %}

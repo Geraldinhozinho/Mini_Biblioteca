@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>sobre</title>
 
+{% extends "base.html" %}
+{% load static %}
+
+{% block styles %}
     <style>
         .bottons_exit{
             background-color: rgb(118, 126, 133);
@@ -21,12 +19,16 @@
 
         }
     </style>
-</head>
-<body>
-    <h1>Sobre da Biblioteca</h1>
-    <p>Bem-vindo à nossa biblioteca virtual! Aqui você pode encontrar uma ampla variedade de livros e recursos para explorar.</p>
-    <p>&copy; 2026 Geraldo - ADS</p>
-    <a class="bottons_exit" href="{% url 'list_books' %}">Voltar</a>
+{% endblock %}
 
-</body>
-</html>
+{% block main %}
+    </head>
+    <body>
+        <h1>Sobre da Biblioteca</h1>
+        <p>Bem-vindo à nossa biblioteca virtual! Aqui você pode encontrar uma ampla variedade de livros e recursos para explorar.</p>
+        <p>&copy; 2026 Geraldo - ADS</p>
+        <a class="bottons_exit" href="{% url 'biblioteca:list_books' %}">Voltar</a>
+
+    </body>
+    </html>
+{% endblock %}

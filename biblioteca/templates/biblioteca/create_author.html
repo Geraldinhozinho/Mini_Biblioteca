@@ -1,16 +1,13 @@
+
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastrar Autor</title>
+{% block styles %}
     <link rel="stylesheet" href="{% static 'css/create_author.css' %}">
-</head>
+{% endblock %}
 
-<body>
+{% block main %}
+
     <form method="post">
         {% csrf_token %}
         <div class="name">
@@ -33,11 +30,8 @@
 
         <div class="bottons-container">
             <button class="bottons" type="submit">Cadastrar</button>
-            <a class="bottons_exit" href="{% url 'list_books' %}">Voltar</a>
+            <a class="bottons_exit" href="{% url 'biblioteca:list_books' %}">Voltar</a>
         </div>
 
     </form>
-
-</body>
-
-</html>
+{% endblock %}

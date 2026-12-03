@@ -4,7 +4,7 @@ from django.urls import reverse_lazy
 from .forms import Cadastrar_Autor_Form, Cadastrar_Book_Form
 from .models import Livro, Author
 
-from django.views.generic import ListView, DetailView, CreateView, DeleteView, TemplateView, UpdateView
+from django.views.generic import ListView, DetailView, CreateView, DeleteView, RedirectView, TemplateView, UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 # Create your views here.
 
@@ -39,13 +39,13 @@ class create_author(LoginRequiredMixin, CreateView):
     template_name = "biblioteca/create_author.html"
     
     def get_success_url(self):
-        return reverse_lazy('detail_author', kwargs={'pk': self.object.pk})
+        return reverse_lazy('biblioteca:detail_author', kwargs={'pk': self.object.pk})
     
 class create_book(LoginRequiredMixin, CreateView):
     model = Livro
     form_class = Cadastrar_Book_Form
     template_name = "biblioteca/create_books.html"
-    success_url = reverse_lazy("list_books")
+    success_url = reverse_lazy("biblioteca:list_books")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -73,8 +73,8 @@ class update_book(UserPassesTestMixin, LoginRequiredMixin, UpdateView):
     def get_success_url(self):
         author_id = self.kwargs.get('author_id')
         if author_id:
-            return reverse_lazy('detail_author', kwargs={'pk': author_id})
-        return reverse_lazy('list_books')
+            return reverse_lazy('biblioteca:detail_author', kwargs={'pk': author_id})
+        return reverse_lazy('biblioteca:list_books')
     
     def test_func(self):
         return self.get_object().registered_by == self.request.user
@@ -82,7 +82,10 @@ class update_book(UserPassesTestMixin, LoginRequiredMixin, UpdateView):
 class delete_book(UserPassesTestMixin, LoginRequiredMixin, DeleteView):
     model = Livro
     template_name = 'biblioteca/livro_confirm_delete.html'
-    success_url = reverse_lazy('list_books')
+    success_url = reverse_lazy('biblioteca:list_books')
     
 class sobre(TemplateView):
     template_name = 'biblioteca/sobre.html'
+    
+class Redirecionamento(RedirectView):
+    url = reverse_lazy('biblioteca:list_books')

@@ -1,17 +1,14 @@
 
+
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalhes do Autor</title>
+{% block styles %}
     <link rel="stylesheet" href="{% static 'css/author_detail.css' %}">
-</head>
+{% endblock %}
 
-<body>
+{% block main %}
+
     <h1>Detalhes do autor:</h1>
     <ul>
         <li>Nome: {{ Autor.name }}</li>
@@ -22,14 +19,12 @@
 
     <ul class="list">
         {% for livro in Livros %}
-            <li class="list-item" >{{ livro.titulo }} <a class="bottons" href="{% url 'edit_book_author' livro.id Autor.id %}" >Editar livro</a></li>
+            <li class="list-item" >{{ livro.titulo }} <a class="bottons" href="{% url 'biblioteca:edit_book_author' livro.id Autor.id %}" >Editar livro</a></li>
 
         {% empty %}
             <li>Sem livros cadastrados.</li>
         {% endfor %}
     </ul>
-    <a class="bottons_exit" href="{% url 'list_books' %}" >Voltar</a>  
+    <a class="bottons_exit" href="{% url 'biblioteca:list_books' %}" >Voltar</a>  
 
-</body>
-
-</html>
+{% endblock %}
